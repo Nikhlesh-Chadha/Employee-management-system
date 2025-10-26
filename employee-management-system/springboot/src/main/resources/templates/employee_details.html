@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+    <div style="text-align: center;">
+        <img th:src="@{'/uploads/' + ${employee.photoFileName}}">
+        <h3 th:text="${'Name: ' + employee.firstName + ' ' + employee.lastName}"></h3>
+        <h3 th:text="${'Contact: ' + employee.contact}"></h3>
+        <h3 th:text="${'Position: ' + employee.position}"></h3>
+        <h3 th:text="${'Department: ' + employee.department}"></h3>
+        <h3 th:text="${'Salary: ' + employee.salary}"></h3>
+        <h3 th:text="${'Date of Joining: ' + employee.dateOfJoining}"></h3>
+    </div>
+</body>
+</html>

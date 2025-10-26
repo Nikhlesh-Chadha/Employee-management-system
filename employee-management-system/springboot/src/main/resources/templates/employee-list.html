@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Employee List</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th> <th>First Name</th> <th>Last Name</th> <th>Email ID</th>
+        </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emp: ${employees}">
+                <td>
+                    <a th:href="@{'/employees/profile/' + ${emp.id}}" th:text = "${emp.id}"></a>
+                </td>
+                <td th:text = "${emp.firstName}"></td>
+                <td th:text = "${emp.lastName}"></td>
+                <td th:text = "${emp.emailId}"></td>
+                <td>
+                    <a th:href="@{'employees/edit/' + ${emp.id}}">Edit</a>
+                </td>
+                <td>
+                    <img th:src="@{'/uploads/' + ${emp.photoFileName}}" width="100">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

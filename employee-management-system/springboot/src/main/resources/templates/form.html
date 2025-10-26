@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${employee.id}!=null ? 'Edit Employee' : 'Add employee'">employee form</title>
+</head>
+<body>
+    <form action="/employee_form" th:object="${employee}"  method="post" enctype="multipart/form-data">
+
+        <input type="hidden" th:field="*{id}"/>
+        First Name:
+        <input type="text" th:field="*{firstName}" required>
+        <br><br>
+
+        Last Name:
+        <input type="text" th:field="*{lastName}" required>
+        <br><br>
+
+        Email Id:
+        <input type="email" th:field="*{emailId}" required>
+        <br><br>
+
+        Photo:
+        <input type="file" name="photo"/>
+        <br><br>
+
+        <!-- Submit button -->
+        <button type="submit">Save</button>
+        <input type="hidden" th:field="*{age}">
+        <input type="hidden" th:field="*{contact}">
+        <input type="hidden" th:field="*{dateOfJoining}">
+        <input type="hidden" th:field="*{department}">
+        <input type="hidden" th:field="*{position}">
+        <input type="hidden" th:field="*{salary}">
+    </form>
+</body>
+</html>
